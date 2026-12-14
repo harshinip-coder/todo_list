@@ -1,0 +1,862 @@
+/* =========================================
+   Infinity Tasks - Dashboard
+   Design tokens taken from the Figma dashboard
+   ========================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --bg: #0f172a;
+  --surface: rgba(23, 31, 51, 0.7);
+  --surface-border: rgba(51, 65, 85, 0.6);
+  --surface-solid: #222a3d;
+  --control-bg: rgba(19, 27, 46, 0.9);
+  --header-bg: rgba(15, 23, 42, 0.8);
+
+  --purple: #7c3aed;
+  --purple-hover: #6d28d9;
+  --blue: #3b82f6;
+
+  --text: #ffffff;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+  --accent-purple: #d2bbff;
+  --accent-blue: #adc6ff;
+  --green: #4edea3;
+
+  --font-display: 'Afacad Flux', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --radius-control: 20px;
+  --header-height: 64px;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-2);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(124, 58, 237, 0.15), transparent 40%),
+    radial-gradient(circle at 100% 60%, rgba(59, 130, 246, 0.15), transparent 40%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Hidden from view but still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--purple);
+  color: var(--text);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ---------- 3. Shared components ---------- */
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  padding: 25px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  line-height: 20px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--purple);
+}
+
+.btn-primary:hover {
+  background: var(--purple-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-solid);
+  border-color: rgba(51, 65, 85, 0.6);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-blue);
+}
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  background: var(--header-bg);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%);
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+}
+
+.site-nav {
+  display: none;
+}
+
+.site-nav a {
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  color: var(--text-2);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.site-nav a.is-active {
+  background: var(--purple);
+  color: var(--text);
+}
+
+.profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ---------- 5. Welcome row ---------- */
+.dashboard {
+  padding: 32px 0 80px;
+}
+
+.welcome-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.welcome-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.welcome-text h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.welcome-text p {
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+.workspace-pill {
+  padding: 9px 17px;
+  background: rgba(23, 31, 51, 0.7);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--text-2);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* ---------- 6. Stat cards ---------- */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--text-2);
+}
+
+.stat-value {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
+  border: 1px solid;
+}
+
+.stat-icon-purple {
+  background: rgba(124, 58, 237, 0.25);
+  border-color: rgba(210, 187, 255, 0.3);
+}
+
+.stat-icon-green {
+  background: rgba(0, 82, 54, 0.6);
+  border-color: rgba(78, 222, 163, 0.3);
+}
+
+.stat-icon-blue {
+  background: rgba(37, 99, 235, 0.3);
+  border-color: rgba(173, 198, 255, 0.3);
+}
+
+/* ---------- 7. Two-column grid ---------- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.main-column,
+.side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* ---------- 8. Add task form ---------- */
+.add-task-form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.input-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.task-input {
+  width: 100%;
+  padding: 17px 17px 17px 45px;
+  background: var(--control-bg);
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  border-radius: var(--radius-control);
+  font-size: 16px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.task-input::placeholder {
+  color: var(--text-3);
+}
+
+.task-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(173, 198, 255, 0.2);
+}
+
+.add-btn {
+  flex-shrink: 0;
+  padding: 14px 24px;
+}
+
+.form-error {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #fca5a5;
+}
+
+/* ---------- 9. Task list ---------- */
+.task-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.task-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filter-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  background: var(--control-bg);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  border-radius: var(--radius-control);
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+}
+
+.filter-btn.is-active {
+  background: var(--purple);
+  color: var(--text);
+}
+
+.visible-count {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--text-2);
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 17px 15px 16px;
+  background: rgba(19, 27, 46, 0.8);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  border-radius: var(--radius-control);
+}
+
+.task-label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+
+/* Real checkbox is hidden; the styled box next to it is shown */
+.task-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkbox-visual {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: #171f33;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.checkbox-visual::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid var(--text);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+.task-checkbox:checked + .checkbox-visual {
+  background: var(--purple);
+  border-color: transparent;
+}
+
+.task-checkbox:checked + .checkbox-visual::after {
+  transform: translateY(-1px) rotate(45deg) scale(1);
+}
+
+.task-checkbox:focus-visible + .checkbox-visual {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+.task-text {
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.task-item.is-completed .task-text {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+
+.delete-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: rgba(124, 58, 237, 0.25);
+}
+
+.list-empty {
+  padding: 32px 0 8px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-3);
+}
+
+/* ---------- 10. Progress card ---------- */
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.progress-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.progress-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.progress-text {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.progress-percent {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--accent-purple);
+}
+
+.progress-track {
+  height: 12px;
+  background: rgba(6, 14, 32, 0.9);
+  border: 1px solid rgba(51, 65, 85, 0.4);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--purple) 0%, var(--blue) 100%);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.progress-labels span:first-child {
+  color: var(--text-3);
+}
+
+.progress-labels span:last-child {
+  color: var(--accent-blue);
+}
+
+/* ---------- 11. Up Next card ---------- */
+.up-next-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.up-next-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.up-next-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.up-next-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--text-3);
+}
+
+.up-next-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.up-next-task {
+  width: 100%;
+  padding: 16px;
+  background: rgba(19, 27, 46, 0.8);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  border-radius: var(--radius-control);
+  font-size: 16px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.up-next-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.empty-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 192px;
+  height: 144px;
+  max-width: 100%;
+  background: rgba(19, 27, 46, 0.5);
+  border: 1px solid rgba(51, 65, 85, 0.4);
+  border-radius: var(--radius-control);
+}
+
+.empty-text {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.create-btn {
+  width: 100%;
+  height: 36px;
+  padding: 0 17px;
+  font-size: 14px;
+}
+
+/* ---------- 12. Responsive: tablet (up to 1023px) ---------- */
+@media (max-width: 1023px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 13. Responsive: mobile (up to 767px) ---------- */
+@media (max-width: 767px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 24px;
+    right: 24px;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 12px;
+    background: var(--header-bg);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-card);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 12px 14px;
+    text-align: center;
+  }
+
+  .profile-btn {
+    display: none;
+  }
+
+  .dashboard {
+    padding: 24px 0 56px;
+  }
+
+  .welcome-text h1 {
+    font-size: 32px;
+  }
+
+  .stats-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .dashboard-grid,
+  .main-column,
+  .side-column {
+    gap: 16px;
+  }
+
+  .add-task-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+
+  .task-item {
+    padding: 14px 12px 14px 14px;
+  }
+}
+
+/* ---------- 14. Desktop navigation (768px and up) ---------- */
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    background: var(--control-bg);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 20px;
+  }
+}
+
+/* ---------- 15. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Infinity Tasks is a simple interactive to-do list that saves your tasks in your browser.">
+  <title>Infinity Tasks | Interactive To-Do List</title>
+
+  <!-- Fonts from your Figma design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Infinity Tasks home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 12c-2-2.5-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.5 6-4zm0 0c2 2.5 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.5-6 4z"/>
+          </svg>
+        </span>
+        <span class="logo-text">Infinity Tasks</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="dashboard.html" class="nav-cta">Open dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Plan your day, one task at a time.</h1>
+          <p class="hero-text">
+            Infinity Tasks is a simple to-do list that runs in your browser.
+            Add tasks, check them off, and keep your list after you refresh the page.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="dashboard.html">Open dashboard</a>
+            <a class="btn btn-secondary" href="#features">See features</a>
+          </div>
+        </div>
+
+        <!-- Decorative preview with sample tasks -->
+        <div class="hero-preview glass-card" aria-hidden="true">
+          <div class="preview-head">
+            <span class="preview-title">Today's tasks</span>
+            <span class="preview-pill">Preview</span>
+          </div>
+          <ul class="preview-list">
+            <li class="preview-item is-done">
+              <span class="preview-check"></span>
+              <span>Finalize Q3 product roadmap presentation</span>
+            </li>
+            <li class="preview-item">
+              <span class="preview-check"></span>
+              <span>Review UI pull requests with design team</span>
+            </li>
+            <li class="preview-item is-done">
+              <span class="preview-check"></span>
+              <span>Send weekly sprint update to stakeholders</span>
+            </li>
+            <li class="preview-item">
+              <span class="preview-check"></span>
+              <span>Draft API integration checklist for mobile app</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="features">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Everything you need, nothing you don't.</h2>
+          <p>Four simple tools that help you keep track of what matters today.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="glass-card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d2bbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+            <h3>Add tasks fast</h3>
+            <p>Type a task and press Enter. No forms and no extra clicks.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#4edea3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </span>
+            <h3>Check off and delete</h3>
+            <p>Mark finished tasks as complete, or remove the ones you no longer need.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#adc6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 5h18l-7 8v6l-4 2v-8z"/>
+              </svg>
+            </span>
+            <h3>Filter your list</h3>
+            <p>Switch between All, Active and Completed to focus on what is left.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d2bbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17l6-6 4 4 8-8"/>
+                <path d="M14 7h7v7"/>
+              </svg>
+            </span>
+            <h3>Track your progress</h3>
+            <p>See your totals and a progress bar that update as you complete tasks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+      <div class="container">
+        <div class="glass-card cta-card">
+          <h2>Ready to get organized?</h2>
+          <p>Your tasks are saved in this browser, so they will still be there when you come back.</p>
+          <a class="btn btn-primary" href="dashboard.html">Open dashboard</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Infinity Tasks</span>
+      <span>Built with HTML, CSS and vanilla JavaScript.</span>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>
